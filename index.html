@@ -2,133 +2,387 @@
 <html lang="ru">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./styles.css" />
-
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AERK — экипировка для лыж и сноуборда</title>
+  <meta name="description"
+    content="AERK: инновационная экипировка для лыж и сноуборда. Куртки, очки, лыжи и сноуборды, проверенные в полевых условиях.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 
 <body>
-    <header class="main-header">
-        <span class="brand-logo">
-            <img src="src/logo.png" alt="" width="50" height="50">
-            <a href="index.html">-4 по цельсию</a>
-        </span>
 
-        <span class="navigation-buttons">
-            <a href="" id="skiis-navbutton">лыжи</a>
-            <a href="" id="boards-navbutton">сноуборды</a>
-            <a href="" id="equipments-navbutton">экипировка</a>
-            <a href="" id="others-navbutton">иное</a>
-        </span>
-        <span class="cart-search-acc">
-            <input class="content-search" type="text" placeholder="кто ищет тот найдет..." required>
-            <a href=""><img src="src/account_icon.png" alt="" width="50" height="50"></a>
-            <a href=""><img src="src/cart_icon.png" alt="" width="50" height="50"></a>
-        </span>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="arr" viewBox="0 0 16 16">
+      <path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" stroke-width="1.4" />
+    </symbol>
+    <symbol id="jacket" viewBox="0 0 200 220">
+      <path style="fill:var(--a)" d="M70 40 100 30l30 10 40 22 16 88-26 6-4-38 -4 87H48l-4-87-4 38-26-6 16-88z" />
+      <path style="fill:var(--b)" d="M72 40q28 26 56 0-4-18-28-20-24 2-28 20z" />
+      <path d="M100 54v151M62 150h24M114 150h24" stroke="rgba(0,0,0,.4)" stroke-width="3" fill="none" />
+    </symbol>
+    <symbol id="goggle" viewBox="0 0 240 140">
+      <rect y="50" width="240" height="40" rx="20" style="fill:var(--b)" />
+      <rect x="40" y="20" width="160" height="100" rx="44" style="fill:var(--b)" />
+      <rect x="52" y="30" width="136" height="80" rx="36" style="fill:var(--a)" />
+      <path d="M72 52q30-14 70-6" stroke="#fff" stroke-opacity=".4" stroke-width="5" fill="none"
+        stroke-linecap="round" />
+    </symbol>
+    <symbol id="ridge" viewBox="0 0 400 160" preserveAspectRatio="none">
+      <path d="M0 160V96l60-52 36 30 70-62 62 70 40-34 60 52 72-44v104z" fill="currentColor" />
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3 4.5 6v6c0 4.5 3 7.5 7.5 9 4.5-1.500 7.500-4.500 7.500-9V6z" fill="none" stroke="currentColor"
+        stroke-width="1.5" />
+    </symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24">
+      <path
+        d="M9 3c3 4 5 6.500 5 9.500a5 5 0 0 1-10 0C4 9.500 6 7 9 3zM17 12c1.500 2 2.500 3 2.500 4.500a3.500 3.500 0 0 1-5 3"
+        fill="none" stroke="currentColor" stroke-width="1.5" />
+    </symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24">
+      <path d="M5 19C4 10 10 4 20 4c0 10-5 16-13 15zM5 19l8-8" fill="none" stroke="currentColor" stroke-width="1.5" />
+    </symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24">
+      <path d="M2 6h12v10H2zM14 9h4l4 3v4h-8zM6 19a2 2 0 1 0 0-.1zM17 19a2 2 0 1 0 0-.1z" fill="none"
+        stroke="currentColor" stroke-width="1.5" />
+    </symbol>
+    <symbol id="i-back" viewBox="0 0 24 24">
+      <path d="M4 12a8 8 0 1 0 3-6.200M4 4v4h4" fill="none" stroke="currentColor" stroke-width="1.5" />
+    </symbol>
+    <symbol id="i-help" viewBox="0 0 24 24">
+      <path d="M4 14v-3a8 8 0 0 1 16 0v3M4 13h3v6H4zM17 13h3v6h-3zM20 19c0 2-3 2-6 2" fill="none" stroke="currentColor"
+        stroke-width="1.5" />
+    </symbol>
+  </svg>
 
-    </header>
-    <hr>
-    <main>
-        <section class="slide hello-slide">
-            <h2 id="brandname">-3 по цельсию</h2>
-            <div class="brand-desc-container">
-                <div class="brand-desc" id="brand-desc_1">
-                    <h3 class="brand-desc-head">Покори <br>
-                        вершины</h3>
-                    <p id="collection_desc">-3 по Цельсию это: <br>
-                        Престижная инновационная экипировка.<br>
-                        Безкомпромисное качество. <br>
-                        Разработка для тех кто привый идти до конца.<br>
-                    </p>
-                    <button class="button">Новая коллекция</button>
+  <header class="hdr">
+    <a class="logo" href="index.html" aria-label="AERK — на главную"><img src="src/logo.png" alt="" width="40"
+        height="40"><span>AERK</span></a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="skis.html">Лыжи</a><a href="snowboards.html">Сноуборды</a><a href="gear.html">Экипировка</a><a
+        href="other.html">Иное</a>
+    </nav>
 
-                </div>
-                <div class="brand-desc" id="brand-desc_2">
+    <div class="tools">
+      <input class="search" type="search" placeholder="Кто ищет — тот найдёт" aria-label="Поиск по магазину">
+      <a href="#" aria-label="Личный кабинет"><img src="src/account_icon.png" alt="" width="26" height="26"></a>
+      <a href="#" class="cart" aria-label="Корзина"><img src="src/cart_icon.png" alt="" width="28" height="28"><span
+          id="cartCount">0</span></a>
+    </div>
+  </header>
 
-                </div>
-            </div>
-            <div class="slide-footer" id="slide-footer_1">
+  <main>
+    <section class="hero">
+      <canvas id="snow" aria-hidden="true"></canvas>
+      <svg class="ridges" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 520V250l90-70 70 40 120-120 90 90 100-60 130 130 110-80 160 120 120-90 130 70 140-80 170 140v250z"
+          fill="#183150" />
+        <path d="M0 520V360l140-80 90 60 150-110 110 100 170-120 140 130 150-70 180 110 140-60 170 100v200z"
+          fill="#10233f" />
+        <path d="M0 520V450l180-70 160 60 200-80 220 80 180-60 240 70 260-50v150z" fill="#0a1a2e" />
+      </svg>
+      <div class="wrap hero-in">
+        <p class="meta"><i class="sq"></i>Зима 26 / 27 — Above the ordinary</p>
+        <h1>Покори<br>вершины</h1>
+        <p class="lead">Престижная инновационная экипировка. Бескомпромиссное качество. Разработано для тех, кто привык
+          идти до конца.</p>
+        <a class="btn btn-o" href="#featured">Новая коллекция <svg width="14" height="14">
+            <use href="#arr" />
+          </svg></a>
+      </div>
+      <aside class="wx" aria-label="Погода на склоне">
+        <div class="meta"><span>Chamonix, FR</span><i class="sq"></i></div>
+        <b>−12°</b>
+        <svg viewBox="0 0 200 40" aria-hidden="true">
+          <path d="M0 34l14-14 10 10 14-20 12 22 16-18 14 16 14-24 14 22 18-12 14 14 14-16 16 20" fill="none"
+            stroke="#9fb3cc" stroke-width="1" />
+        </svg>
+        <div class="meta"><span>Снег / 42 см</span><span class="or">Высота 3 842 м</span></div>
+      </aside>
+      <div class="wrap hero-foot meta"><span>45°55′24″ N / 6°52′11″ E</span><span class="mid">Проверено в полевых
+          условиях.</span><a href="#categories">Вниз ↓</a></div>
+    </section>
 
-            </div>
-        </section>
-        <section class="slide category-slide">
-            <h2 class="head2">
-                Твой склон твои правила
-            </h2>
-            <div class="category-grid">
+    <div class="stats">
+      <div class="wrap stats-in">
+        <p class="meta or">Без компромиссов.<br>На любой высоте.</p>
+        <p><b>30K</b><span class="meta">Водонепроницаемость</span></p>
+        <p><b>−30°C</b><span class="meta">Испытано в экстремальный мороз</span></p>
+        <p><b>87%</b><span class="meta">Переработанная ткань оболочки</span></p>
+      </div>
+    </div>
 
-                <div class="card card-ski">
-                    <img src="src/ski_category.jpg" alt="">
-                    <div class="card-overlay"></div>
-                </div>
-                <div class="card card-boards">
-                    <img src="src/board_category.jpg" alt="">
-                    <div class="card-overlay"></div>
-                </div>
-                <div class="card card-goggles">
-                    <img src="src/goggles_category.jpg" alt="">
-                    <div class="card-overlay"></div>
-                </div>
-                <div class="card card-jackets">
-                    <img src="src/jackets_category.webp" alt="">
-                    <div class="card-overlay"></div>
-                </div>
-            </div>
-        </section>
-        <section class="slide featured-slide">
-            <h2 class="head2 f-head">
-                высокие стандарты и никаких поблажек
-            </h2>
+    <section class="sec dark" id="categories">
+      <div class="wrap">
+        <p class="meta or">01 / Найди свой склон</p>
+        <div class="head">
+          <h2>Твой склон.<br>Твои правила.</h2><a class="more" href="#">Весь ассортимент <svg width="14" height="14">
+              <use href="#arr" />
+            </svg></a>
+        </div>
+        <div class="grid-cat">
+          <a class="cat c-ski" href="skis.html"><img src="src/ski_category.jpg" alt="Лыжник в облаке снежной пыли"
+              loading="lazy"><span class="tag meta">01 / Лыжи</span><span class="ct"><small class="meta">Точность на
+                каждом канте</small><b>Лыжи</b></span><span class="ar"><svg width="14" height="14">
+                <use href="#arr" />
+              </svg></span></a>
+          <a class="cat c-board" href="snowboards.html"><img src="src/board_category.jpg"
+              alt="Сноубордист в прыжке на фоне гор" loading="lazy"><span class="tag meta">02 / Райд</span><span
+              class="ct"><small class="meta">Созданы ломать линии</small><b>Сноуборды</b></span><span
+              class="ar hot"><svg width="14" height="14">
+                <use href="#arr" />
+              </svg></span></a>
+          <a class="cat c-gog" href="gear.html"><img src="src/goggles_category.jpg"
+              alt="Горнолыжная маска с зеркальной линзой" loading="lazy"><span class="tag meta">03 / Зрение</span><span
+              class="ct"><small class="meta">Видно дальше прогноза</small><b>Маски</b></span><span class="ar"><svg
+                width="14" height="14">
+                <use href="#arr" />
+              </svg></span></a>
+          <a class="cat c-jack" href="gear.html"><img src="src/jackets_category.webp"
+              alt="Райдер в куртке рядом со сноубордом" loading="lazy"><span class="tag meta">04 / Оболочка</span><span
+              class="ct"><small class="meta">Не боится стихии</small><b>Куртки</b></span><span class="ar"><svg
+                width="14" height="14">
+                <use href="#arr" />
+              </svg></span></a>
+        </div>
+      </div>
+    </section>
 
-            <div class="f-category-tab">
-                <a href="" class="f-category">Featured</a>
-                <a href="" class="f-category">Jackets</a>
-                <a href="" class="f-category">Goggles</a>
-                <a href="" class="f-category">New arrivals</a>
-            </div>
+    <section class="sec light" id="featured">
+      <div class="wrap">
+        <p class="meta">02 / Альпийская подборка</p>
+        <div class="head">
+          <h2>Высокие стандарты.<br>Никаких поблажек.</h2><a class="more" href="#">Все товары <svg width="14"
+              height="14">
+              <use href="#arr" />
+            </svg></a>
+        </div>
+        <div class="tabs-row">
+          <div class="tabs" role="tablist" aria-label="Фильтр товаров">
+            <button role="tab" aria-selected="true" data-f="all">Подборка</button>
+            <button role="tab" aria-selected="false" data-f="jackets">Куртки</button>
+            <button role="tab" aria-selected="false" data-f="goggles">Маски</button>
+            <button role="tab" aria-selected="false" data-f="new">Новинки</button>
+          </div>
+          <span class="meta">Отобрано для зимы 26 / 27</span>
+        </div>
+        <div class="products">
+          <article class="prod" data-cat="jackets">
+            <div class="pic"><span class="badge meta">Выбор атлетов</span><button class="heart" aria-label="В избранное"
+                aria-pressed="false">♡</button><img src="src/products/altitude-pro-shell.jpg" alt="Куртка Altitude Pro Shell"
+                loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#f4f4f5"></div>
+            <p class="meta">Мужская / 3L куртка для фрирайда</p>
+            <h3>Altitude Pro Shell <span>$790</span></h3>
+            <p class="rate"><span class="stars" aria-hidden="true">★★★★★</span> 4,9 (128)<span class="dots"><i
+                  style="background:#ff6a00"></i><i style="background:#0a1a2e"></i><i
+                  style="background:#b3b8bf"></i></span></p>
+            <button class="btn btn-l add">Быстро в корзину <svg width="14" height="14">
+                <use href="#arr" />
+              </svg></button>
+          </article>
+          <article class="prod" data-cat="jackets" data-new>
+            <div class="pic"><span class="badge meta">Новый сезон</span><button class="heart" aria-label="В избранное"
+                aria-pressed="false">♡</button><img src="src/products/ridge-lt-shell.jpg" alt="Куртка Ridge LT Shell"
+                loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#f4f4f5"></div>
+            <p class="meta">Женская / куртка для катания по всей горе</p>
+            <h3>Ridge LT Shell <span>$680</span></h3>
+            <p class="rate"><span class="stars" aria-hidden="true">★★★★★</span> 4,8 (86)<span class="dots"><i
+                  style="background:#dcdcd2"></i><i style="background:#0a1a2e"></i><i
+                  style="background:#7d8a76"></i></span></p>
+            <button class="btn btn-l add">Быстро в корзину <svg width="14" height="14">
+                <use href="#arr" />
+              </svg></button>
+          </article>
+          <article class="prod" data-cat="goggles">
+            <div class="pic"><span class="badge meta">Бестселлер</span><button class="heart" aria-label="В избранное"
+                aria-pressed="false">♡</button><img src="src/products/spectra-01.jpg" alt="Маска Spectra 01"
+                loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#f4f4f5"></div>
+            <p class="meta">Унисекс / маска с адаптивной линзой</p>
+            <h3>Spectra 01 <span>$265</span></h3>
+            <p class="rate"><span class="stars" aria-hidden="true">★★★★★</span> 4,9 (204)<span class="dots"><i
+                  style="background:#0a1a2e"></i><i style="background:#ff6a00"></i></span></p>
+            <button class="btn btn-l add">Быстро в корзину <svg width="14" height="14">
+                <use href="#arr" />
+              </svg></button>
+          </article>
+          <article class="prod" data-cat="goggles" data-new>
+            <div class="pic"><span class="badge meta">Для плохого света</span><button class="heart"
+                aria-label="В избранное" aria-pressed="false">♡</button><img
+                src="src/products/spectra-01-glacier.jpg" alt="Маска Spectra 01 / Glacier" loading="lazy"
+                style="width:100%;height:100%;object-fit:contain;background:#f4f4f5"></div>
+            <p class="meta">Унисекс / маска для слабой освещённости</p>
+            <h3>Spectra 01 / Glacier <span>$265</span></h3>
+            <p class="rate"><span class="stars" aria-hidden="true">★★★★★</span> 4,8 (92)<span class="dots"><i
+                  style="background:#dfe3e6"></i><i style="background:#0a1a2e"></i></span></p>
+            <button class="btn btn-l add">Быстро в корзину <svg width="14" height="14">
+                <use href="#arr" />
+              </svg></button>
+          </article>
+        </div>
+      </div>
+    </section>
 
-            <div class="f-items-cards">
-                <div class="item-card">
-                    <img src="https://placehold.co/310X330" alt="">
-                    <a href="" class="card-category">Men/freeride jacket</a>
-                    <span class="name-and-price">
-                        <p>placeholder</p>
-                        <p>999$</p>
-                    </span>
-                    <button class="button">добавить в корзину</button>
-                </div>
-                <div class="item-card">
-                    <img src="https://placehold.co/310X330" alt="">
-                    <a href="" class="card-category">Men/freeride jacket</a>
-                    <span class="name-and-price">
-                        <p>placeholder</p>
-                        <p>999$</p>
-                    </span>
-                    <button class="button">добавить в корзину</button>
-                </div>
-                <div class="item-card">
-                    <img src="https://placehold.co/310X330" alt="">
-                    <a href="" class="card-category">Men/freeride jacket</a>
-                    <span class="name-and-price">
-                        <p>placeholder</p>
-                        <p>999$</p>
-                    </span>
-                    <button class="button">добавить в корзину</button>
-                </div>
-                <div class="item-card">
-                    <img src="https://placehold.co/310X330" alt="">
-                    <a href="" class="card-category">Men/freeride jacket</a>
-                    <span class="name-and-price">
-                        <p>placeholder</p>
-                        <p>999$</p>
-                    </span>
-                    <button class="button">добавить в корзину</button>
-                </div>
-            </div>
-        </section>
-    </main>
+    <section class="sec dark lab">
+      <div class="wrap">
+        <div class="lab-top">
+          <div>
+            <p class="meta or">03 / AERK Lab — инженерия на высоте</p>
+            <h2>Стихия не прощает ошибок И мы тоже.</h2>
+            <p class="sub">От первого подъёмника до последней нетронутой линии. Каждое волокно, шов и слой рассчитаны на
+              работу в плохую погоду.</p>
+            <a class="btn btn-d" href="#">Технологии AERK <svg width="14" height="14">
+                <use href="#arr" />
+              </svg></a>
+          </div>
+          <img class="gydrophoic" src="src/images.jpg" alt="">
+
+
+        </div>
+        <div class="feats">
+          <div>
+            <h3><svg width="22" height="22">
+                <use href="#i-shield" />
+              </svg>Защита по конструкции</h3>
+            <p>Износостойкий рипстоп, усиленный там, где гора требует большего.</p>
+            <p class="fig"><b>70D</b><span class="meta">Прочная лицевая ткань</span></p>
+          </div>
+          <div>
+            <h3><svg width="22" height="22">
+                <use href="#i-drop" />
+              </svg>Шторм остаётся снаружи</h3>
+            <p>Дышащая трёхслойная мембрана с полностью проклеенными швами. Ничто не проникнет.</p>
+            <p class="fig"><b>30K / 30K</b><span class="meta">Водонепроницаемость / дышащая способность</span></p>
+          </div>
+          <div>
+            <h3><svg width="22" height="22">
+                <use href="#i-leaf" />
+              </svg>Меньше следа. Больше высоты.</h3>
+            <p>Переработанные волокна и пропитка без PFAS. Сделано служить, а не копиться на свалке.</p>
+            <p class="fig"><b>87%</b><span class="meta">Переработанный материал оболочки</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote">
+      <img src="src/jackets_category.webp" alt="Райдер на вершине со сноубордом" loading="lazy">
+      <span class="meta box">Verbier, CH / 3 330 м / 07:42</span>
+      <div class="q-in">
+        <p class="meta or">04 / Проверено бесстрашными</p>
+        <blockquote>«Наверху доверие — это всё. Моё снаряжение должно его заслужить.»</blockquote>
+        <p class="who"><b>Лена Моро</b><span class="meta">Атлет AERK / Freeride World Tour</span></p>
+        <a class="btn btn-d" href="#">Познакомиться с командой <svg width="14" height="14">
+            <use href="#arr" />
+          </svg></a>
+      </div>
+    </section>
+
+
+
+    <div class="perks">
+      <div class="wrap perks-in">
+        <p><svg width="26" height="26">
+            <use href="#i-truck" />
+          </svg><span><b>Бесплатная доставка</b>При заказе от $150</span></p>
+        <p><svg width="26" height="26">
+            <use href="#i-back" />
+          </svg><span><b>Найдите свой размер</b>30 дней на лёгкий возврат</span></p>
+        <p><svg width="26" height="26">
+            <use href="#i-shield" />
+          </svg><span><b>Сделано надолго</b>Пожизненный ремонт</span></p>
+        <p><svg width="26" height="26">
+            <use href="#i-help" />
+          </svg><span><b>Альпийский опыт</b>Советы от настоящих райдеров</span></p>
+      </div>
+    </div>
+
+    <section class="sec light news">
+      <div class="wrap news-in">
+        <div>
+          <p class="meta">06 / Ваша следующая линия начинается здесь</p>
+          <h2>Будь впереди шторма.</h2>
+          <p class="sub">Новые релизы, альпийские новости и ранний доступ. Без шума, только по делу.</p>
+        </div>
+        <form id="sub" novalidate>
+          <div class="field"><input type="email" id="mail" placeholder="Ваш e-mail" aria-label="Ваш e-mail"
+              required><button class="btn btn-o" type="submit">Вступить в команду <svg width="14" height="14">
+                <use href="#arr" />
+              </svg></button></div>
+          <p class="note" id="subNote" role="status">Подписываясь, вы соглашаетесь с политикой конфиденциальности.
+            Отписаться можно в любой момент.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ftr">
+    <div class="wrap ftr-in">
+      <div class="f-brand"><a class="logo" href="index.html"><img src="src/logo.png" alt="" width="40"
+            height="40"><span>AERK</span></a>
+        <p>Рождено в Альпах. Создано для границы возможного. Производительность без компромиссов.</p>
+        <p class="meta">@aerk.alpine</p>
+      </div>
+      <nav aria-label="Снаряжение">
+        <h4 class="meta">Снаряжение</h4><a href="skis.html">Лыжи и крепления</a><a
+          href="snowboards.html">Сноуборды</a><a href="gear.html">Техничная одежда</a><a href="gear.html">Маски и
+          защита</a>
+      </nav>
+      <nav aria-label="Мир AERK">
+        <h4 class="meta">Мир AERK</h4><a href="#">Наша история</a><a href="#">Команда</a><a href="#">Инновации в
+          материалах</a><a href="other.html">Альпийский журнал</a>
+      </nav>
+      <nav aria-label="Поддержка">
+        <h4 class="meta">Поддержка</h4><a href="#">Связаться с экспертом</a><a href="#">Доставка и возврат</a><a
+          href="#">Таблица размеров</a><a href="#">Уход и ремонт</a>
+      </nav>
+    </div>
+    <div class="wrap legal meta"><span>© 2026 AERK Alpine. Все права защищены.</span><span><a
+          href="#">Конфиденциальность</a> <a href="#">Условия</a> Страна: США / USD $</span></div>
+  </footer>
+
+  <script>
+    (() => {
+      // Снег в hero (отключается при prefers-reduced-motion)
+      const cv = document.getElementById('snow'), hero = cv.parentElement, cx = cv.getContext('2d');
+      const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let W, H, fl = [];
+      const size = () => { W = cv.width = hero.clientWidth; H = cv.height = hero.clientHeight; fl = Array.from({ length: Math.min(90, W / 14 | 0) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.8 + .5, v: Math.random() * .6 + .25, s: Math.random() * 6 })) };
+      size(); addEventListener('resize', size);
+      let vis = true; new IntersectionObserver(e => vis = e[0].isIntersecting).observe(hero);
+      const draw = t => { if (vis) { cx.clearRect(0, 0, W, H); cx.fillStyle = 'rgba(255,255,255,.7)'; for (const f of fl) { f.y += f.v; f.x += Math.sin(t / 1500 + f.s) * .3; if (f.y > H) { f.y = -4; f.x = Math.random() * W } cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.3); cx.fill() } } requestAnimationFrame(draw) };
+      if (!rm) requestAnimationFrame(draw);
+
+      // Фильтр товаров
+      const tabs = document.querySelectorAll('.tabs button'), items = document.querySelectorAll('.prod');
+      tabs.forEach(b => b.onclick = () => {
+        tabs.forEach(t => t.setAttribute('aria-selected', t === b));
+        items.forEach(p => { const f = b.dataset.f; p.hidden = !(f === 'all' || (f === 'new' ? p.hasAttribute('data-new') : p.dataset.cat === f)) });
+      });
+
+      // Корзина и избранное
+      const cnt = document.getElementById('cartCount'); let n = 0;
+      document.querySelectorAll('.add').forEach(b => b.onclick = () => {
+        cnt.textContent = ++n; cnt.parentElement.classList.add('has');
+        const old = b.innerHTML; b.textContent = 'Добавлено ✓'; b.disabled = true;
+        setTimeout(() => { b.innerHTML = old; b.disabled = false }, 1400);
+      });
+      document.querySelectorAll('.heart').forEach(h => h.onclick = () => {
+        const on = h.getAttribute('aria-pressed') !== 'true'; h.setAttribute('aria-pressed', on); h.textContent = on ? '♥' : '♡';
+      });
+
+      // Подписка
+      const f = document.getElementById('sub'), m = document.getElementById('mail'), note = document.getElementById('subNote');
+      f.onsubmit = e => {
+        e.preventDefault();
+        if (m.validity.valid && m.value) { note.textContent = 'Готово — вы в списке. Первое письмо придёт перед следующим релизом.'; note.className = 'note ok'; m.value = '' }
+        else { note.textContent = 'Проверьте адрес: он должен выглядеть как name@example.com'; note.className = 'note err'; m.focus() }
+      };
+    })();
+  </script>
 </body>
 
 </html>

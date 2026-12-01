@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лыжи — AERK</title>
+<meta name="description" content="Горные лыжи AERK: универсальные, фрирайд, спортивные и для ски-тура.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./inner.css">
+</head>
+<body>
+<header class="hdr solid">
+  <a class="logo" href="index.html" aria-label="AERK — на главную"><img src="src/logo.png" alt="" width="40" height="40"><span>AERK</span></a>
+  <nav class="nav" aria-label="Разделы"><a href="skis.html" aria-current="page">Лыжи</a><a href="snowboards.html">Сноуборды</a><a href="gear.html">Экипировка</a><a href="other.html">Иное</a></nav>
+  <div class="tools">
+    <input class="search" type="search" placeholder="Кто ищет — тот найдёт" aria-label="Поиск по магазину">
+    <a href="#" aria-label="Личный кабинет"><img src="src/account_icon.png" alt="" width="26" height="26"></a>
+    <a href="#" class="cart" aria-label="Корзина"><img src="src/cart_icon.png" alt="" width="28" height="28"><span id="cartCount">0</span></a>
+  </div>
+</header>
+<main>
+<section class="top">
+  <div class="wrap">
+    <p class="meta crumbs"><a href="index.html">Главная</a> / Лыжи</p>
+    <h1 style="margin-top:24px">Лыжи</h1>
+    <p>Точность на каждом канте. Выберите модель под свой склон: от подготовленной трассы до нетронутого пухляка.</p>
+  </div>
+</section>
+
+<section class="shop">
+  <div class="wrap shop-in">
+    <aside class="filters" aria-label="Фильтры">
+      <fieldset id="fType"><legend class="meta">Тип</legend>
+        <label><input type="checkbox" value="Универсальные"> Универсальные</label>
+        <label><input type="checkbox" value="Фрирайд"> Фрирайд</label>
+        <label><input type="checkbox" value="Трасса"> Трасса</label>
+        <label><input type="checkbox" value="Спорт"> Спорт</label>
+        <label><input type="checkbox" value="Ски-тур"> Ски-тур</label>
+      </fieldset>
+      <fieldset><legend class="meta">Цена до</legend>
+        <input type="range" id="fPrice" min="300" max="1200" step="50" value="1200" aria-label="Максимальная цена">
+        <span class="price-out" id="priceOut"></span>
+      </fieldset>
+      <button class="reset" id="reset" type="button">Сбросить фильтры</button>
+    </aside>
+    <div>
+      <div class="bar">
+        <span class="meta" id="count"></span>
+        <label class="meta">Сортировка
+          <select id="sort"><option value="pop">По популярности</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rate">По рейтингу</option></select>
+        </label>
+      </div>
+      <div class="products" id="list"></div>
+      <p class="empty" id="empty" hidden>Под эти фильтры ничего нет. Расширьте диапазон цены или сбросьте фильтры.</p>
+    </div>
+  </div>
+</section>
+<script>
+// Данные страницы. Чтобы показать фото вместо рисунка, добавьте у товара поле img:"src/.../файл.jpg"
+window.CATALOG={"art": "ski", "items": [{"n": "Apex 98", "img": "src/products/apex-98.jpg", "t": "Универсальные", "s": "Универсальные / ширина 98 мм / 165–185 см", "note": "Средний / продвинутый", "p": 749, "r": 4.9, "rv": 212, "b": "Бестселлер", "c": ["#e8651a", "#2a3550"]}, {"n": "Couloir 112", "img": "src/products/couloir-112.jpg", "t": "Фрирайд", "s": "Фрирайд / ширина 112 мм / 172–190 см", "note": "Продвинутый", "p": 899, "r": 4.8, "rv": 140, "b": "Выбор атлетов", "c": ["#2a3550", "#7d94b8"]}, {"n": "Slalom GS", "img": "src/products/slalom-gs.jpg", "t": "Спорт", "s": "Спорт / ширина 68 мм / 165–183 см", "note": "Эксперт", "p": 1090, "r": 4.7, "rv": 58, "b": "", "c": ["#14181f", "#ff6a00"]}, {"n": "Traverse Tour 90", "img": "src/products/traverse-tour-90.jpg", "t": "Ски-тур", "s": "Ски-тур / ширина 90 мм / 160–184 см", "note": "Продвинутый", "p": 820, "r": 4.8, "rv": 77, "b": "Новый сезон", "c": ["#dfe5ec", "#5b86b8"]}, {"n": "Ridgeline 88 W", "img": "src/products/ridgeline-88-w.jpg", "t": "Универсальные", "s": "Универсальные / ширина 88 мм / 150–170 см", "note": "Средний", "p": 690, "r": 4.8, "rv": 96, "b": "", "c": ["#e9ebe6", "#e8651a"]}, {"n": "Powder Ghost 125", "img": "src/products/powder-ghost-125.jpg", "t": "Фрирайд", "s": "Фрирайд / ширина 125 мм / 180–196 см", "note": "Эксперт", "p": 960, "r": 4.9, "rv": 64, "b": "Новый сезон", "c": ["#0a1a2e", "#aebfcf"]}, {"n": "Carve 76", "img": "src/products/carve-76.jpg", "t": "Трасса", "s": "Трасса / ширина 76 мм / 150–176 см", "note": "Начинающий / средний", "p": 540, "r": 4.6, "rv": 188, "b": "", "c": ["#ff6a00", "#14181f"]}, {"n": "Piste Pro 82", "img": "src/products/piste-pro-82.jpg", "t": "Трасса", "s": "Трасса / ширина 82 мм / 160–180 см", "note": "Продвинутый", "p": 610, "r": 4.7, "rv": 121, "b": "", "c": ["#3f6b66", "#173b3c"]}, {"n": "Spark Junior", "img": "src/products/spark-junior.jpg", "t": "Универсальные", "s": "Универсальные / ширина 80 мм / 110–150 см", "note": "Юниор", "p": 320, "r": 4.9, "rv": 73, "b": "", "c": ["#e8651a", "#e9ebe6"]}]};
+</script>
+<script src="catalog.js"></script>
+</main>
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div class="f-brand"><a class="logo" href="index.html"><img src="src/logo.png" alt="" width="40" height="40"><span>AERK</span></a><p>Рождено в Альпах. Создано для границы возможного. Производительность без компромиссов.</p><p class="meta">@aerk.alpine</p></div>
+    <nav aria-label="Снаряжение"><h4 class="meta">Снаряжение</h4><a href="skis.html">Лыжи и крепления</a><a href="snowboards.html">Сноуборды</a><a href="gear.html">Техничная одежда</a><a href="gear.html">Маски и защита</a></nav>
+    <nav aria-label="Мир AERK"><h4 class="meta">Мир AERK</h4><a href="#">Наша история</a><a href="#">Команда</a><a href="#">Инновации в материалах</a><a href="other.html">Альпийский журнал</a></nav>
+    <nav aria-label="Поддержка"><h4 class="meta">Поддержка</h4><a href="#">Связаться с экспертом</a><a href="#">Доставка и возврат</a><a href="#">Таблица размеров</a><a href="#">Уход и ремонт</a></nav>
+  </div>
+  <div class="wrap legal meta"><span>© 2026 AERK Alpine. Все права защищены.</span><span><a href="#">Конфиденциальность</a> <a href="#">Условия</a> Страна: США / USD $</span></div>
+</footer>
+</body>
+</html>

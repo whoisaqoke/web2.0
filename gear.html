@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Экипировка — AERK</title>
+<meta name="description" content="Экипировка AERK: мембранные куртки, маски и шлемы для лыж и сноуборда.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./inner.css">
+</head>
+<body>
+<header class="hdr solid">
+  <a class="logo" href="index.html" aria-label="AERK — на главную"><img src="src/logo.png" alt="" width="40" height="40"><span>AERK</span></a>
+  <nav class="nav" aria-label="Разделы"><a href="skis.html">Лыжи</a><a href="snowboards.html">Сноуборды</a><a href="gear.html" aria-current="page">Экипировка</a><a href="other.html">Иное</a></nav>
+  <div class="tools">
+    <input class="search" type="search" placeholder="Кто ищет — тот найдёт" aria-label="Поиск по магазину">
+    <a href="#" aria-label="Личный кабинет"><img src="src/account_icon.png" alt="" width="26" height="26"></a>
+    <a href="#" class="cart" aria-label="Корзина"><img src="src/cart_icon.png" alt="" width="28" height="28"><span id="cartCount">0</span></a>
+  </div>
+</header>
+<main>
+<section class="top">
+  <div class="wrap">
+    <p class="meta crumbs"><a href="index.html">Главная</a> / Экипировка</p>
+    <h1 style="margin-top:24px">Экипировка</h1>
+    <p>Куртки, маски и шлемы, проверенные в полевых условиях. Не боятся стихии.</p>
+  </div>
+</section>
+
+<section class="shop">
+  <div class="wrap shop-in">
+    <aside class="filters" aria-label="Фильтры">
+      <fieldset id="fType"><legend class="meta">Тип</legend>
+        <label><input type="checkbox" value="Куртки"> Куртки</label>
+        <label><input type="checkbox" value="Маски"> Маски</label>
+        <label><input type="checkbox" value="Шлемы"> Шлемы</label>
+      </fieldset>
+      <fieldset><legend class="meta">Цена до</legend>
+        <input type="range" id="fPrice" min="150" max="800" step="50" value="800" aria-label="Максимальная цена">
+        <span class="price-out" id="priceOut"></span>
+      </fieldset>
+      <button class="reset" id="reset" type="button">Сбросить фильтры</button>
+    </aside>
+    <div>
+      <div class="bar">
+        <span class="meta" id="count"></span>
+        <label class="meta">Сортировка
+          <select id="sort"><option value="pop">По популярности</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option><option value="rate">По рейтингу</option></select>
+        </label>
+      </div>
+      <div class="products" id="list"></div>
+      <p class="empty" id="empty" hidden>Под эти фильтры ничего нет. Расширьте диапазон цены или сбросьте фильтры.</p>
+    </div>
+  </div>
+</section>
+<script>
+// Данные страницы. Чтобы показать фото вместо рисунка, добавьте у товара поле img:"src/.../файл.jpg"
+window.CATALOG={"art": "jacket", "items": [{"n": "Altitude Pro Shell", "img": "src/products/altitude-pro-shell.jpg", "t": "Куртки", "s": "Мужская / 3L куртка для фрирайда", "note": "Мембрана 30K", "p": 790, "r": 4.9, "rv": 128, "b": "Выбор атлетов", "c": ["#e8651a", "#2a3550"], "k": "jacket"}, {"n": "Ridge LT Shell", "img": "src/products/ridge-lt-shell.jpg", "t": "Куртки", "s": "Женская / куртка для катания по всей горе", "note": "Мембрана 20K", "p": 680, "r": 4.8, "rv": 86, "b": "Новый сезон", "c": ["#e9ebe6", "#c9ccc6"], "k": "jacket"}, {"n": "Storm Parka", "img": "src/products/storm-parka.jpg", "t": "Куртки", "s": "Унисекс / утеплённая парка", "note": "Утеплитель 120 г", "p": 520, "r": 4.7, "rv": 64, "b": "", "c": ["#2a3550", "#7d8a76"], "k": "jacket"}, {"n": "Spectra 01", "img": "src/products/spectra-01.jpg", "t": "Маски", "s": "Унисекс / маска с адаптивной линзой", "note": "Линза Photochromic", "p": 265, "r": 4.9, "rv": 204, "b": "Бестселлер", "c": ["#f08a24", "#e8651a"], "k": "goggle"}, {"n": "Spectra 01 / Glacier", "img": "src/products/spectra-01-glacier.jpg", "t": "Маски", "s": "Унисекс / маска для слабой освещённости", "note": "Линза Low-light", "p": 265, "r": 4.8, "rv": 92, "b": "Для плохого света", "c": ["#aebfcf", "#dfe5ec"], "k": "goggle"}, {"n": "Aura OTG", "img": "src/products/aura-otg.jpg", "t": "Маски", "s": "Унисекс / маска для очков", "note": "Совместима с очками", "p": 190, "r": 4.6, "rv": 77, "b": "", "c": ["#2a3550", "#7d94b8"], "k": "goggle"}, {"n": "Crest MIPS", "img": "src/products/crest-mips.jpg", "t": "Шлемы", "s": "Унисекс / шлем с системой MIPS", "note": "Вес 380 г", "p": 240, "r": 4.9, "rv": 119, "b": "", "c": ["#0a1a2e", "#ff6a00"], "k": "helmet"}, {"n": "Crest Lite", "img": "src/products/crest-lite.jpg", "t": "Шлемы", "s": "Унисекс / лёгкий шлем для ски-тура", "note": "Вес 290 г", "p": 180, "r": 4.7, "rv": 58, "b": "Новый сезон", "c": ["#dfe5ec", "#2a3550"], "k": "helmet"}]};
+</script>
+<script src="catalog.js"></script>
+</main>
+<footer class="ftr">
+  <div class="wrap ftr-in">
+    <div class="f-brand"><a class="logo" href="index.html"><img src="src/logo.png" alt="" width="40" height="40"><span>AERK</span></a><p>Рождено в Альпах. Создано для границы возможного. Производительность без компромиссов.</p><p class="meta">@aerk.alpine</p></div>
+    <nav aria-label="Снаряжение"><h4 class="meta">Снаряжение</h4><a href="skis.html">Лыжи и крепления</a><a href="snowboards.html">Сноуборды</a><a href="gear.html">Техничная одежда</a><a href="gear.html">Маски и защита</a></nav>
+    <nav aria-label="Мир AERK"><h4 class="meta">Мир AERK</h4><a href="#">Наша история</a><a href="#">Команда</a><a href="#">Инновации в материалах</a><a href="other.html">Альпийский журнал</a></nav>
+    <nav aria-label="Поддержка"><h4 class="meta">Поддержка</h4><a href="#">Связаться с экспертом</a><a href="#">Доставка и возврат</a><a href="#">Таблица размеров</a><a href="#">Уход и ремонт</a></nav>
+  </div>
+  <div class="wrap legal meta"><span>© 2026 AERK Alpine. Все права защищены.</span><span><a href="#">Конфиденциальность</a> <a href="#">Условия</a> Страна: США / USD $</span></div>
+</footer>
+</body>
+</html>
